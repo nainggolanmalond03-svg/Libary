@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brightly | Website & Google Reviews for Local Business</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#home" class="logo">Brightly</a>
+    <button id="menu-btn" class="menu-btn" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>More 5-Star Reviews & a Website That Brings in Local Customers.</h1>
+    <p>We manage your website, Google Business Profile, and review requests—so you can focus on running your business.</p>
+    <a href="#contact" class="btn">Get a free quote</a>
+  </section>
+
+<section id="services" class="services-section">
+  <h2>What we do</h2>
+  <div class="services-grid">
+
+    <div class="service-card" data-scroll="#contact">
+      <h3>Website Care &amp; Fast Edits</h3>
+      <p>Hosting, security, mobile speed optimization, and unlimited text or photo updates completed within 24 hours.</p>
+    </div>
+
+    <div class="service-card" data-scroll="#contact">
+      <h3>Automated 5-Star Reviews</h3>
+      <p>Simple SMS and email follow-ups that turn happy customers into Google reviews while catching negative feedback privately.</p>
+    </div>
+
+    <div class="service-card" data-scroll="#contact">
+      <h3>Google Maps &amp; Local SEO</h3>
+      <p>Weekly Google Business Profile posts, fresh photos, and Q&amp;A updates so local customers find you before your competitors.</p>
+    </div>
+
+  </div>
+</section>
+
+  <section id="pricing" class="section alt">
+    <h2>Pricing</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card" data-plan="Starter ($49/mo)">
+        <h3>Starter</h3>
+        <p class="price">$49<span>/mo</span></p>
+        <ul class="feature-list">
+        <li>Managed hosting, SSL &amp; daily backups</li>
+        <li>Unlimited minor text &amp; photo edits (24hr turnaround)</li>
+        <li>Mobile speed &amp; uptime monitoring</li>
+        <li>Monthly performance summary</li>
+        </ul>
+      </div>
+      <div class="pricing-card" data-plan="Growth ($99/mo)">
+        <h3>Growth</h3>
+        <p class="price">$99<span>/mo</span></p>
+        <ul class="feature-list">
+        <li><strong>Everything in Starter, plus:</strong></li>
+        <li>Automated Google review request system (SMS/Email)</li>
+        <li>Custom QR code review stand/card design</li>
+        <li>Instant alerts &amp; templates for replying to reviews</li>
+        </ul>
+      </div>
+      <div class="pricing-card" data-plan="Pro Local ($199/mo)">
+        <h3>Pro Local</h3>
+        <p class="price">$199<span>/mo</span></p>
+        <ul class="feature-list">
+        <li><strong>Everything in Growth, plus:</strong></li>
+        <li>Full Google Business Profile management (weekly posts &amp; photos)</li>
+        <li>Local directory citation cleanup (Yelp, Apple Maps, Bing)</li>
+        <li>Full website refresh or landing page redesign included</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Get Your Free Local Visibility Audit</h2>
+    <p>Drop your business name and website below. We’ll send a 3-minute video showing how to outrank nearby competitors.</p>
+    <form id="contact-form">
+      <input type="text" id="name" placeholder="Your name" required>
+      <input type="email" id="email" placeholder="Your email" required>
+      <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+      <button type="submit" class="btn">Send message</button>
+      <p id="form-status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 Brightly. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

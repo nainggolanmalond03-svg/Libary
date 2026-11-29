@@ -1,0 +1,346 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html { scroll-behavior: smooth; }
+body { font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6; }
+
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08);
+}
+.logo { font-weight: bold; font-size: 1.4rem; color: #2563eb; text-decoration: none; }
+nav a { margin-left: 1.5rem; text-decoration: none; color: #1f2937; }
+.nav-cta { background: #2563eb; color: #fff; padding: .5rem 1rem; border-radius: 6px; }
+.menu-btn { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+
+.hero {
+  width: 100%;
+  /* Fills the entire screen below your ~72px navbar */
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  /* Richer depth than a flat solid blue */
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #1e40af 100%);
+  color: #ffffff;
+}
+.hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero p {
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+  color: #dbeafe; /* Soft ice-blue for clean visual hierarchy */
+  max-width: 620px;
+  margin: 0 auto 36px;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: #111827;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 16px 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover { background-color: #fbbf24;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24); }
+
+.alt { max-width: none; background: #f3f4f6; }
+
+
+.featured { border: 2px solid #2563eb; transform: scale(1.03); }
+
+form { max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 1rem; }
+input, textarea { padding: .8rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+#form-status { color: #16a34a; font-weight: bold; }
+
+footer { text-align: center; padding: 1.5rem; background: #111827; color: #9ca3af; }
+
+@media (max-width: 700px) {
+  .menu-btn { display: block; }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 1rem 2rem; box-shadow: 0 4px 6px rgba(0,0,0,.1); }
+  nav.open { display: flex; }
+  nav a { margin: .5rem 0; }
+  .hero h1 { font-size: 2rem; }
+}
+
+/* Pricing Card */
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* Keeps all 3 cards the exact same height */
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.pricing-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 32px 24px;
+  flex: 1;
+  min-width: 260px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.12);
+  border-color: #93c5fd;
+}
+
+/* Same border on default and featured cards */
+.pricing-card.featured {
+  border: 1px solid #e5e7eb;
+}
+
+/* Hover state applies to every card */
+.pricing-card:hover,
+.pricing-card.featured:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.12);
+  border-color: #93c5fd;
+}
+
+
+.price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 12px 0 24px;
+}
+
+.price span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Feature List Styling */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 20px;
+}
+
+.feature-list li {
+  position: relative;
+  padding: 6px 8px 6px 28px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #374151;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.feature-list li:hover {
+  background-color: #eff6ff;
+  color: #111827;
+  transform: translateX(3px);
+}
+
+.feature-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  color: #2563eb;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.feature-list li:hover::before {
+  transform: scale(1.2);
+}
+
+/* Section 2 CSS */
+.services-section {
+  padding: 72px 24px;
+  background-color: #ffffff;
+}
+
+.services-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 40px;
+}
+
+.services-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.service-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 32px 24px;
+  flex: 1;
+  min-width: 260px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.12);
+  border-color: #93c5fd;
+}
+
+.service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.service-card:hover h3 {
+  color: #2563eb;
+}
+
+.service-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* Section Full width */
+/* Make every major section fill the screen height cleanly */
+.services-section,
+.pricing-section,
+.contact-section {
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 24px;
+}
+
+.services-section {
+  background-color: #ffffff;
+}
+
+.pricing-section {
+  background-color: #f3f4f6;
+}
+
+/* Keeps all section headings centered (fixes "Pricing" jumping left) */
+.services-section h2,
+.pricing-section h2,
+.contact-section h2 {
+  width: 100%;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 44px;
+}
+
+/* Full-width inner container for the 3-card grids */
+.services-grid,
+.pricing-grid {
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 28px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+/* Pricing Section */
+/* Full-viewport layout & centered column flow for Pricing & Contact */
+#pricing,
+#contact {
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 64px 24px;
+}
+
+#pricing {
+  background-color: #f3f4f6;
+}
+
+#contact {
+  background-color: #ffffff;
+}
+
+/* Re-centers the section headings & subtitle */
+#pricing h2,
+#contact h2 {
+  width: 100%;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+#pricing h2 {
+  margin-bottom: 44px;
+}
+
+#contact p {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  text-align: center;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* Subtle hint under pricing cards so users know they can click a card */
+.pricing-hint {
+  margin-top: 28px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+}
